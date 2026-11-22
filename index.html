@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東京旅行のしおり 12/4〜6</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅のしおり">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13161B" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one phone-width column; station sign hero, sticky day tabs, each day a train line of stops */
+  --paper:#F3F2EE;
+  --card:#FFFFFF;
+  --ink:#1D232C;
+  --sub:#566070;
+  --rule:#DAD8D1;
+  --d1:#B93E2A;
+  --d2:#1F5CA3;
+  --d3:#3A7449;
+  --soft:#E9E7E1;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#13161B;--card:#1C2027;--ink:#ECEEF1;--sub:#A4ACB8;--rule:#2F343D;
+    --d1:#EC8069;--d2:#79A9E6;--d3:#86C095;--soft:#232831;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#13161B;--card:#1C2027;--ink:#ECEEF1;--sub:#A4ACB8;--rule:#2F343D;
+  --d1:#EC8069;--d2:#79A9E6;--d3:#86C095;--soft:#232831;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+.kicker{margin:0;font-size:13px;color:var(--sub);letter-spacing:.06em}
+h1{margin:6px 0 18px;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.3;letter-spacing:.04em;text-wrap:balance}
+.sign{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.sign-top{padding:22px 16px 16px;text-align:center}
+.sign-kana{margin:0;font-weight:700;font-size:34px;letter-spacing:.18em;line-height:1.2}
+.sign-kanji{margin:6px 0 0;font-size:13px;letter-spacing:.32em;color:var(--sub)}
+.sign-stripe{height:4px;background:var(--d1)}
+.sign-bar{display:flex;justify-content:space-between;gap:8px;background:#163E6E;color:#fff;padding:10px 14px;font-size:14px;font-weight:700}
+.sign-bar small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.sign-bar div:last-child{text-align:right}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-top:18px;border-bottom:1px solid var(--rule)}
+nav ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--card);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+nav a span{font-size:11px;font-weight:400;color:var(--sub)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,.map:focus-visible{outline:2px solid var(--d2);outline-offset:2px}
+nav a.today{border-color:var(--ink)}
+.hotel{margin-top:22px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.hotel h2{margin:0;font-size:17px;font-weight:700}
+.hotel p{margin:2px 0 12px;font-size:13px;color:var(--sub)}
+.lines{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14px}
+.chip{font-size:12px;font-weight:700;color:#fff;background:var(--chip);border-radius:5px;padding:2px 8px;text-align:center}
+.lines .t{font-variant-numeric:tabular-nums;color:var(--sub)}
+section.day{margin-top:34px;--c:var(--d1)}
+.day-head{display:flex;align-items:baseline;gap:10px}
+.day-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px;color:var(--c);letter-spacing:.03em}
+.day-head .dow{font-size:15px;font-weight:700;color:var(--c)}
+.theme{margin:2px 0 14px;font-size:15px;font-weight:700}
+.route{position:relative;display:flex;justify-content:space-between;margin:0 0 18px;padding:0;list-style:none;font-size:11px;color:var(--sub)}
+.route::before{content:"";position:absolute;left:14px;right:14px;top:5px;height:2px;background:var(--c)}
+.route li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;text-align:center}
+.route li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.route li.end::before{background:var(--paper);border:2px solid var(--c);box-sizing:border-box}
+ol.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:50px 16px minmax(0,1fr);column-gap:10px;position:relative}
+.time{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:1px}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--c)}
+.stop:first-child .rail::before{top:9px}
+.stop:last-child .rail::before{bottom:auto;height:9px}
+.rail::after{content:"";position:absolute;left:2px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.move .rail::after{left:4px;top:6px;width:8px;height:8px}
+.body{padding-bottom:16px;min-width:0}
+.ttl{font-size:16px;font-weight:700;line-height:1.45}
+.move .ttl{font-size:15px;font-weight:500;color:var(--sub)}
+.note{margin:2px 0 0;font-size:13.5px;color:var(--sub);line-height:1.55}
+.map{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;color:var(--c);text-decoration:none;font-weight:700;min-height:32px}
+.map svg{width:14px;height:14px}
+.next .body{background:var(--card);border:1px solid var(--c);border-radius:10px;padding:8px 10px;margin:0 0 12px -2px}
+.badge{display:none;margin-left:6px;font-size:11px;font-weight:700;color:var(--card);background:var(--c);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.next .badge{display:inline-block}
+.memo{margin-top:6px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65}
+.memo b{display:block;font-size:13px;margin-bottom:2px}
+.wish{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.wish h3{margin:0;font-size:15px}
+.wish p{margin:2px 0 8px;font-size:13px;color:var(--sub)}
+.wish input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:10px 2px;border-radius:0}
+.wish input::placeholder{color:var(--sub);opacity:.7}
+.sr{position:absolute;left:-9999px}
+#prep{margin-top:38px}
+#prep h2{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:24px}
+.checks{list-style:none;margin:0;padding:0}
+.checks label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--rule);font-size:15px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--d2);flex:none}
+.checks input:checked + span{color:var(--sub);text-decoration:line-through}
+.todo{margin:22px 0 0}
+.todo h3{margin:0 0 6px;font-size:16px}
+.todo ul{margin:0;padding-left:1.2em;font-size:14.5px;color:var(--ink)}
+.todo li{margin:4px 0}
+footer{margin-top:30px;font-size:12px;color:var(--sub);line-height:1.7}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">2026年12月4日(金)〜6日(日)・名古屋発ふたり旅</p>
+<h1>東京旅行のしおり</h1>
+<div class="sign" role="img" aria-label="駅名標風の表紙。東京、前の駅は名古屋、次の駅は宿のある八丁堀">
+<div class="sign-top">
+<p class="sign-kana">とうきょう</p>
+<p class="sign-kanji">東京 TŌKYŌ</p>
+</div>
+<div class="sign-stripe"></div>
+<div class="sign-bar"><div>← なごや<small>Nagoya</small></div><div>はっちょうぼり →<small>Hatchōbori</small></div></div>
+</div>
+</header>
+
+<nav aria-label="日付">
+<ul>
+<li><a href="#day1" data-day="2026-12-04">4日<span>金</span></a></li>
+<li><a href="#day2" data-day="2026-12-05">5日<span>土</span></a></li>
+<li><a href="#day3" data-day="2026-12-06">6日<span>日</span></a></li>
+<li><a href="#prep">予約<span>リスト</span></a></li>
+</ul>
+</nav>
+
+<div class="hotel">
+<h2>アパホテル八丁堀駅南</h2>
+<p>12/4・5の2泊。ここから乗り換えなしで</p>
+<div class="lines">
+<span class="chip" style="--chip:var(--d1)">京葉線</span><span>東京</span><span class="t">1駅</span>
+<span class="chip" style="--chip:var(--d1)">京葉線</span><span>舞浜(ディズニーシー)</span><span class="t">約15分</span>
+<span class="chip" style="--chip:var(--d1)">京葉線</span><span>幕張豊砂(ちいかわ)</span><span class="t">約35分</span>
+<span class="chip" style="--chip:#6B717B">日比谷線</span><span>上野(博物館)</span><span class="t">約15分</span>
+</div>
+<a class="map" style="--c:var(--d2)" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%91%E3%83%9B%E3%83%86%E3%83%AB%E5%85%AB%E4%B8%81%E5%A0%80%E9%A7%85%E5%8D%97"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図で開く</a>
+</div>
+
+<section class="day" id="day1" style="--c:var(--d1)" data-date="2026-12-04">
+<div class="day-head"><h2>12月4日</h2><span class="dow">金曜日</span></div>
+<p class="theme">プリンと広重と、ちいかわのクリスマス</p>
+<ol class="route" aria-label="この日の経路"><li class="end">名古屋</li><li>東京</li><li>上野</li><li>幕張豊砂</li><li class="end">八丁堀</li></ol>
+<ol class="stops">
+<li class="stop" data-t="08:30"><span class="time">8:30</span><span class="rail"></span><div class="body"><div class="ttl">名古屋駅を出発<span class="badge">つぎ</span></div><p class="note">のぞみで約1時間40分</p></div></li>
+<li class="stop" data-t="10:10"><span class="time">10:10</span><span class="rail"></span><div class="body"><div class="ttl">東京駅 DEPOT でブランチとプリン<span class="badge">つぎ</span></div><p class="note">グランスタ東京B1、地下北口改札を出てすぐ。四角い「懐かしほろ苦プリン」とナポリタン</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=DEPOT+%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B9%E3%82%BF%E6%9D%B1%E4%BA%AC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="11:00"><span class="time">11:00</span><span class="rail"></span><div class="body"><div class="ttl">京葉線で八丁堀へ、荷物を預ける<span class="badge">つぎ</span></div><p class="note">東京から1駅</p></div></li>
+<li class="stop move" data-t="11:30"><span class="time">11:30</span><span class="rail"></span><div class="body"><div class="ttl">日比谷線で上野へ<span class="badge">つぎ</span></div><p class="note">乗り換えなし約15分、駅から歩いて約15分</p></div></li>
+<li class="stop" data-t="12:00"><span class="time">12:00</span><span class="rail"></span><div class="body"><div class="ttl">東京国立博物館<span class="badge">つぎ</span></div><p class="note">特別展「歌川広重 江戸のベストアングル」。12/4は3期「名所江戸百景」、一般1,500円</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="14:30"><span class="time">14:30</span><span class="rail"></span><div class="body"><div class="ttl">日比谷線で八丁堀、京葉線で幕張豊砂へ<span class="badge">つぎ</span></div><p class="note">京葉線は約35分、駅から歩いて約10分</p></div></li>
+<li class="stop" data-t="16:00"><span class="time">16:00</span><span class="rail"></span><div class="body"><div class="ttl">ちいかわクリスマスマーケット<span class="badge">つぎ</span></div><p class="note">ツリーの点灯は16時ごろから、営業は21:00まで</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%8A%E7%A0%82%E5%85%AC%E5%9C%92+%E5%8D%83%E8%91%89%E5%B8%82"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop" data-t="18:30"><span class="time">18:30</span><span class="rail"></span><div class="body"><div class="ttl">夕食<span class="badge">つぎ</span></div><p class="note">会場の限定フードか、イオンモール幕張新都心で</p></div></li>
+<li class="stop move"><span class="time">夜</span><span class="rail"></span><div class="body"><div class="ttl">京葉線で八丁堀へ、チェックイン</div></div></li>
+</ol>
+<div class="memo"><b>メモ</b>DEPOTのプリンは土日に売り切れやすい人気メニュー。金曜の午前なら安心です。ちいかわの会場は屋外なので、夜は暖かい服装で。</div>
+</section>
+
+<section class="day" id="day2" style="--c:var(--d2)" data-date="2026-12-05">
+<div class="day-head"><h2>12月5日</h2><span class="dow">土曜日</span></div>
+<p class="theme">一日まるごと、海のパーク</p>
+<ol class="route" aria-label="この日の経路"><li class="end">八丁堀</li><li>舞浜</li><li class="end">八丁堀</li></ol>
+<ol class="stops">
+<li class="stop move"><span class="time" style="font-size:12px">開園前</span><span class="rail"></span><div class="body"><div class="ttl">京葉線で舞浜へ</div><p class="note">約15分。土曜なので開園1時間前を目安に</p></div></li>
+<li class="stop"><span class="time" style="font-size:12px">開園〜</span><span class="rail"></span><div class="body"><div class="ttl">東京ディズニーシー</div><p class="note">開園時間はパークの公式サイトで確認</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%82%B7%E3%83%BC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move"><span class="time" style="font-size:12px">閉園後</span><span class="rail"></span><div class="body"><div class="ttl">京葉線で八丁堀へ</div><p class="note">宿まで約15分なので、最後までいられる</p></div></li>
+</ol>
+<div class="wish">
+<h3>ふたりの行きたいリスト</h3>
+<p>乗りたいもの、観たいショー、食べたいもの。この端末に保存されます</p>
+<label for="w1" class="sr">行きたいもの1</label><input id="w1" data-wish placeholder="例:乗りたいアトラクション">
+<label for="w2" class="sr">行きたいもの2</label><input id="w2" data-wish>
+<label for="w3" class="sr">行きたいもの3</label><input id="w3" data-wish>
+<label for="w4" class="sr">行きたいもの4</label><input id="w4" data-wish>
+<label for="w5" class="sr">行きたいもの5</label><input id="w5" data-wish>
+</div>
+<div class="memo"><b>メモ</b>パークチケットは日付指定。クリスマス時期の土曜なので早めに買っておく。</div>
+</section>
+
+<section class="day" id="day3" style="--c:var(--d3)" data-date="2026-12-06">
+<div class="day-head"><h2>12月6日</h2><span class="dow">日曜日</span></div>
+<p class="theme">親子丼を飲んで、Cornierと新大久保へ</p>
+<ol class="route" aria-label="この日の経路"><li class="end">八丁堀</li><li>東京</li><li>浅草橋</li><li>代々木上原</li><li>新大久保</li><li class="end">名古屋</li></ol>
+<ol class="stops">
+<li class="stop move" data-t="10:00"><span class="time">10:00</span><span class="rail"></span><div class="body"><div class="ttl">チェックアウトして東京駅へ<span class="badge">つぎ</span></div></div></li>
+<li class="stop" data-t="10:20"><span class="time">10:20</span><span class="rail"></span><div class="body"><div class="ttl">東京おかしランドとお土産、荷物をロッカーへ<span class="badge">つぎ</span></div><p class="note">東京駅一番街B1、八重洲地下中央口改札を出てすぐ。9:00〜21:00。キャラクターストリートと東京ギフトパレットも同じ一番街。日曜はロッカーが早く埋まる</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%81%8A%E3%81%8B%E3%81%97%E3%83%A9%E3%83%B3%E3%83%89"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="11:10"><span class="time">11:10</span><span class="rail"></span><div class="body"><div class="ttl">JRで浅草橋へ<span class="badge">つぎ</span></div><p class="note">約15分</p></div></li>
+<li class="stop" data-t="11:30"><span class="time">11:30</span><span class="rail"></span><div class="body"><div class="ttl">かものすけ 浅草橋店で親子丼<span class="badge">つぎ</span></div><p class="note">台東区柳橋1-3-11 松谷ビル1F、浅草橋駅から歩いて2分。予約しておく</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%82%82%E3%81%AE%E3%81%99%E3%81%91+%E6%B5%85%E8%8D%89%E6%A9%8B%E5%BA%97"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="12:30"><span class="time">12:30</span><span class="rail"></span><div class="body"><div class="ttl">浅草橋から代々木上原へ<span class="badge">つぎ</span></div><p class="note">電車で約40分</p></div></li>
+<li class="stop" data-t="13:15"><span class="time">13:15</span><span class="rail"></span><div class="body"><div class="ttl">Cornier TOKYO<span class="badge">つぎ</span></div><p class="note">渋谷区大山町36-6 TERRANOVA House、代々木上原駅から歩いて4分。土日祝は12時開店</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%A4%A7%E5%B1%B1%E7%94%BA36-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="14:30"><span class="time">14:30</span><span class="rail"></span><div class="body"><div class="ttl">代々木上原から新大久保へ<span class="badge">つぎ</span></div><p class="note">小田急線で新宿、山手線で1駅。約20分</p></div></li>
+<li class="stop" data-t="14:50"><span class="time">14:50</span><span class="rail"></span><div class="body"><div class="ttl">新大久保で韓国グルメとコスメ<span class="badge">つぎ</span></div><p class="note">大久保通りを中心に食べ歩き。日曜夕方は人が多い</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D%E9%A7%85"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>地図</a></div></li>
+<li class="stop move" data-t="16:15"><span class="time">16:15</span><span class="rail"></span><div class="body"><div class="ttl">新大久保から東京駅へ、荷物を受け取る<span class="badge">つぎ</span></div><p class="note">新宿で中央線快速に乗り換えて約25分</p></div></li>
+<li class="stop" data-t="17:00"><span class="time">17:00</span><span class="rail"></span><div class="body"><div class="ttl">新幹線で名古屋へ<span class="badge">つぎ</span></div><p class="note">17時ごろ。日曜夕方は混むので指定席を早めに</p></div></li>
+</ol>
+<div class="memo"><b>メモ</b>Cornierの営業時間は月によって変わることがあるので、公式InstagramかXで確認。日曜夕方の新幹線は混むので、指定席は早めに取っておく。</div>
+</section>
+
+<section id="prep">
+<h2>出発までに</h2>
+<ul class="checks">
+<li><label><input type="checkbox" id="c1" data-check><span>アパホテル八丁堀駅南 2泊</span></label></li>
+<li><label><input type="checkbox" id="c2" data-check><span>新幹線 行き 12/4 名古屋→東京(8時台)</span></label></li>
+<li><label><input type="checkbox" id="c3" data-check><span>東京国立博物館 特別展 2人分</span></label></li>
+<li><label><input type="checkbox" id="c4" data-check><span>ちいかわ 12/4 16時枠 2人分</span></label></li>
+<li><label><input type="checkbox" id="c5" data-check><span>ディズニーシー 12/5 パークチケット 2人分</span></label></li>
+<li><label><input type="checkbox" id="c6" data-check><span>かものすけ 12/6 11:30ごろ 2人</span></label></li>
+<li><label><input type="checkbox" id="c7" data-check><span>新幹線 帰り 12/6 東京→名古屋(17時ごろ)</span></label></li>
+</ul>
+<div class="todo">
+<h3>まだ決めること</h3>
+<ul>
+<li>DEPOTが混んでいたときの代わりのお店</li>
+<li>シーで乗りたいもの、観たいショー</li>
+<li>かものすけの営業時間と予約方法</li>
+<li>買いたいお土産</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>移動時間と営業時間は2026年11月時点で調べた目安です。乗る電車は乗換案内で、お店の時間は出発前に確認してください。チェックと行きたいリストはこの端末にだけ保存されます。一度開いておけば、圏外でも表示できます。</p>
+<p>参考:<a href="https://www.cyberagent.co.jp/news/print/id=33894">ちいかわクリスマスマーケット</a>・<a href="https://www.tokyoartbeat.com/events/-/Hiroshige-New-Perspective-on-Edo-Japan/1-DC-8-EF-86/2026-09-29">歌川広重展</a>・<a href="https://san-tatsu.jp/spots/253584/">DEPOT</a>・<a href="https://retty.me/restaurant/100001813097/">かものすけ</a>・<a href="https://www.gltjp.com/ja/tokyoeki-1bangai/okashi-land/">東京おかしランド</a>・<a href="https://cornier-factory.com/en/pages/store">Cornier</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var store=null;
+  try{store=window.localStorage;store.getItem("x");}catch(e){store=null;}
+  function get(k){try{return store?store.getItem(k):null;}catch(e){return null;}}
+  function set(k,v){try{if(store)store.setItem(k,v);}catch(e){}}
+  document.querySelectorAll("[data-check]").forEach(function(el){
+    var k="shiori-"+el.id;
+    if(get(k)==="1")el.checked=true;
+    el.addEventListener("change",function(){set(k,el.checked?"1":"0");});
+  });
+  document.querySelectorAll("[data-wish]").forEach(function(el){
+    var k="shiori-"+el.id;
+    var v=get(k);if(v)el.value=v;
+    el.addEventListener("input",function(){set(k,el.value);});
+  });
+  var now=new Date(Date.now()+9*3600*1000);
+  var ymd=now.toISOString().slice(0,10);
+  var hm=now.toISOString().slice(11,16);
+  document.querySelectorAll("nav a[data-day]").forEach(function(a){if(a.getAttribute("data-day")===ymd)a.classList.add("today");});
+  var sec=document.querySelector('section.day[data-date="'+ymd+'"]');
+  if(sec){
+    var stops=sec.querySelectorAll(".stop[data-t]");
+    for(var i=0;i<stops.length;i++){
+      if(stops[i].getAttribute("data-t")>=hm){stops[i].classList.add("next");break;}
+    }
+  }
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  }
+})();
+</script>
+</body>
+</html>
